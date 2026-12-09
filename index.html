@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<meta name="theme-color" content="#A41F13">
+<title>Artem Filimonov</title>
+<meta name="description" content="Artem Filimonov: AI and software engineer in protein design, M.Sc. Bioinformatics candidate. Background, current work, projects and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  formal, quiet confidence: a private clinic or pharma annual report
+   IDEA   the printed corporate brochure of a high-end life-science house: red cover, cream pages, fine rules
+   PICTURE a static beaded DNA silhouette crossing the red cover diagonally, soft layered red 3D shapes behind the current-work cards
+   COLOUR red #A41F13, cream #FAF5F1, stone #E0DBD8 dominate; charcoal #292F36 and taupe #8F7A6E accent
+   TYPE   Cormorant Garamond for display, Manrope for text
+   LAYOUT cover: name and position across the top over the helix; then full-width bands, two columns that stack under 760px */
+:root{color-scheme:only light;
+--red:#A41F13;--cream:#FAF5F1;--stone:#E0DBD8;--char:#292F36;--taupe:#8F7A6E;
+--bg:#FAF5F1;--bg2:#E0DBD8;--ink:#292F36;--soft:#5d5651;
+--rule:rgba(41,rgba(250,245,241,.14));--card:#fffdfb}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:only light}
+html{background:#FAF5F1;forced-color-adjust:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.4vw,52px)}
+h3{font-size:clamp(26px,2.6vw,32px)}
+p{margin:0 0 1em;max-width:66ch}
+.soft{color:var(--soft)}
+.label{font-size:13px;font-weight:600;color:var(--taupe);margin:0 0 14px}
+.helix{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+#helixCover .bead{stroke:#A41F13;stroke-width:1.5}
+
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--red);color:var(--cream);padding:0 max(5vw,16px);border-bottom:1px solid rgba(250,245,241,.16)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;flex-wrap:wrap}
+.mark{text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:999px;opacity:.88}
+nav a:hover,nav a:focus-visible{opacity:1;background:rgba(250,245,241,.12)}
+
+/* cover */
+.cover{position:relative;overflow:hidden;background:var(--red);color:var(--cream);padding:clamp(64px,9vw,140px) max(5vw,16px);min-height:min(78svh,760px);display:flex;align-items:center}
+.cover .wrap{width:100%}
+.cover-top{max-width:min(640px,56%)}
+.cover h1{font-size:clamp(56px,9vw,124px);line-height:.95;letter-spacing:-.025em}
+.cover .role{font-size:clamp(17px,1.6vw,19px);margin-top:22px;max-width:36ch;color:#f6e9e4}
+.cover aside{border-top:1px solid rgba(250,245,241,.35);padding-top:20px;margin-top:28px;max-width:46ch}
+.cover aside p{color:#f3e2dc;font-size:15px}
+.cover aside strong{display:block;color:var(--cream);font-weight:600;font-size:16px;margin-bottom:4px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--cream);transition:background .2s,color .2s}
+.btn.solid{background:var(--cream);color:var(--red)}
+.btn.solid:hover{background:#fff}
+.btn.line:hover{background:rgba(250,245,241,.14)}
+.btn:focus-visible,nav a:focus-visible,.mark:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+/* statement */
+.statement .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.statement .big{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,3.5vw,44px);line-height:1.18;max-width:none;margin:0}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{border-top:1px solid var(--rule);padding:16px 0}
+.facts li:last-child{border-bottom:1px solid var(--rule)}
+.facts span{display:block;font-size:13px;color:var(--taupe);font-weight:600}
+
+/* journey */
+.journey{background:var(--bg2)}
+.head{margin-bottom:clamp(32px,4vw,56px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0;position:relative}
+.steps li{padding:34px clamp(16px,2vw,32px) 0 0;position:relative;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg2);border:1px solid var(--ink)}
+.steps li.now::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 22%,transparent)}
+.steps .where{font-size:14px;color:var(--taupe);font-weight:600;margin:10px 0 14px}
+.steps p{font-size:15.5px}
+.now-tag{display:inline-block;font-family:Manrope,sans-serif;font-size:13px;font-weight:600;color:var(--cream);background:var(--red);border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:8px;letter-spacing:0}
+
+/* work */
+.work{position:relative;overflow:hidden;background:#FAF5F1;color:#292F36;--rule:rgba(41,47,54,.14);--soft:#5d5651;--card:rgba(255,253,251,.94)}
+.work .card{box-shadow:0 24px 60px -30px rgba(60,10,5,.45);backdrop-filter:blur(6px)}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{border-radius:6px;padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--taupe);margin-bottom:14px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 2.4s ease-in-out infinite}
+.card h3{margin-bottom:16px;font-size:clamp(30px,3vw,38px)}
+.card p{color:var(--soft)}
+.points{list-style:none;margin:8px 0 0;padding:0}
+.points li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--rule);font-size:15px;font-weight:500}
+.points li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--red);transform:translateY(-2px)}
+.card .meta{margin-top:auto;padding-top:20px;font-size:14px;color:var(--taupe);font-weight:600}
+
+/* projects */
+.projects{background:var(--char);color:var(--cream)}
+.projects .label{color:#c4b2a7}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px)}
+.proj p{color:#e2dbd6}
+.proj .gh{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;text-decoration:none;font-weight:600;border-bottom:1px solid #e0705f;color:var(--cream)}
+.route{list-style:none;margin:0;padding:0;counter-reset:s;position:relative}
+.route::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:1px;background:rgba(250,245,241,.25)}
+.route li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:12px 0;position:relative}
+.route li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,245,241,.4);background:var(--char);font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--cream)}
+.route li.end::before{content:"✓";background:var(--red);border-color:var(--red);font-family:Manrope,sans-serif;font-size:16px}
+.route strong{display:block;font-weight:600;color:var(--cream)}
+.route span{font-size:15px;color:#cfc6c0}
+.route em{font-style:normal;color:#c4b2a7}
+
+/* contact */
+.contact{background:var(--red);color:var(--cream)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.contact h2{margin-bottom:20px}
+.contact p{color:#f6e3dd;font-size:17px}
+.links{list-style:none;margin:0;padding:0}
+.links li{border-top:1px solid rgba(250,245,241,.3)}
+.links li:last-child{border-bottom:1px solid rgba(250,245,241,.3)}
+.links a{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;text-decoration:none;padding:8px 0}
+.links a span:first-child{font-size:13px;font-weight:600;color:#f0d0c8}
+.links a span:nth-child(2){overflow-wrap:anywhere;font-weight:500}
+.links a:hover span:nth-child(2){text-decoration:underline;text-underline-offset:4px}
+.links a:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+footer{background:var(--red);color:#f0d0c8;font-size:13px;padding:24px max(5vw,16px);border-top:1px solid rgba(250,245,241,.22)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@keyframes pulse{50%{opacity:.35}}
+.flow-m{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+@media (max-width:1024px),(hover:none) and (pointer:coarse){.flow-d{display:none}.flow-m{display:block}.work{padding-bottom:160px}.work .card{backdrop-filter:none;background:rgba(255,253,251,.93)}}
+@media (max-width:900px){.statement .wrap,.proj,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cover{flex-direction:column;align-items:stretch;padding-bottom:0}.cover-top{max-width:none}.cover #helixCover{position:relative;inset:auto;height:240px;margin:32px calc(-1*max(5vw,16px)) 0;width:calc(100% + 2*max(5vw,16px));max-width:none}}
+@media (max-width:760px){.work-grid,.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-top:0;border-left:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding:0 0 32px 26px}.steps li::before{top:6px;left:-6px}}
+@media (max-width:760px){html{scroll-padding-top:116px}header .wrap{gap:0;padding-top:10px}.mark{font-size:22px}nav{display:flex;flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 8px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a{flex:none;font-size:13px;padding:8px 12px}
+.band{padding-block:56px}.cover{padding-top:48px;min-height:0}.cover h1{font-size:clamp(48px,15vw,72px)}.cover .role{margin-top:16px}.cover aside{margin-top:22px}.cover #helixCover{margin-top:24px}
+.btns{gap:8px}.btn{flex:1 1 auto;justify-content:center;padding:0 16px}.btn.solid{flex-basis:100%}
+h2{font-size:clamp(30px,8.5vw,40px)}.statement .big{font-size:clamp(25px,7vw,32px)}.statement .wrap{gap:28px}
+.card{padding:24px 20px}.card h3{font-size:clamp(28px,8vw,34px)}.work .work-grid{gap:72px}
+.route li{grid-template-columns:40px minmax(0,1fr);gap:14px}.route li::before{width:40px;height:40px}.route::before{left:19px}
+.contact h2{margin-bottom:0}}
+@media (max-width:480px){.links a{grid-template-columns:minmax(0,1fr) auto;row-gap:2px;min-height:68px}.links a span:first-child{grid-column:1/-1}.links a span:nth-child(2){font-size:15px}footer .wrap{flex-direction:column;gap:4px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.status::before{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#top">Artem Filimonov</a>
+    <nav aria-label="Sections">
+      <a href="#journey">Journey</a>
+      <a href="#work">Current work</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="cover" id="top">
+  <div class="wrap">
+    <div class="cover-top">
+      <div>
+        <h1>Artem<br>Filimonov</h1>
+        <p class="role">Computer scientist and software/AI engineer, completing an M.Sc. in Bioinformatics.</p>
+      </div>
+      <aside>
+        <p><strong>Current position</strong>AI &amp; Software Engineer, protein design lab, Istanbul Medipol University</p>
+        <div class="btns">
+          <a class="btn solid" href="#work">View current work</a>
+          <a class="btn line" href="https://github.com/arfilimonovtem-dev" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn line" href="https://www.linkedin.com/in/artem-filimonov-data" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <svg class="helix" id="helixCover" aria-hidden="true"></svg>
+</section>
+
+<section class="band statement">
+  <div class="wrap">
+    <p class="big">I develop software and AI for biology: rigorously tested, reproducible, and transparent about the evidence behind every result.</p>
+    <ul class="facts">
+      <li><span>Focus</span>AI methods for protein science and drug development</li>
+      <li><span>Toolkit</span>Python, PyTorch, Biopython, R/Bioconductor, Nextflow</li>
+      <li><span>Based in</span>Istanbul, Türkiye</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band journey" id="journey">
+  <div class="wrap">
+    <div class="head"><h2>From coding lines to coding sequences</h2></div>
+    <ol class="steps">
+      <li>
+        <h3>B.Sc. in Computer Science</h3>
+        <p class="where">Istanbul Medipol University</p>
+        <p>A rigorous foundation in data structures, algorithms, machine learning and deep learning. My projects moved steadily toward biology: modelling COVID-19 transmission with SEIR differential equations, segmenting neurons in microscopy images with deep learning, and a capstone investigating whether a model trained on globular proteins can predict the structural properties of intrinsically disordered ones.</p>
+      </li>
+      <li>
+        <h3>Applied work on biological data</h3>
+        <p class="where">Protein design lab</p>
+        <p>As software/AI engineer in a protein design lab, I build tools that operate on real biological data: protein structures and sequences (PDB, FASTA), using Python, PyTorch, Biopython and R/Bioconductor.</p>
+      </li>
+      <li class="now">
+        <h3>M.Sc. in Bioinformatics <span class="now-tag">Now</span></h3>
+        <p class="where">In progress</p>
+        <p>Specialising in computational and AI methods for biology and medicine. My long-term aim is to build models and AI tools that advance our understanding of proteins and accelerate drug development.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <svg class="helix flow flow-d" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="fDeep" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f0402"/><stop offset=".55" stop-color="#4e0d07"/><stop offset="1" stop-color="#8a1a10"/></linearGradient>
+      <radialGradient id="fCore" cx="38%" cy="70%" r="75%"><stop offset="0" stop-color="#26050a"/><stop offset=".5" stop-color="#5c1009"/><stop offset="1" stop-color="#A41F13"/></radialGradient>
+      <linearGradient id="fGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4473a" stop-opacity=".95"/><stop offset=".6" stop-color="#A41F13" stop-opacity=".75"/><stop offset="1" stop-color="#6e130b" stop-opacity=".6"/></linearGradient>
+      <radialGradient id="fHalo" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#A41F13" stop-opacity=".85"/><stop offset=".75" stop-color="#c4473a" stop-opacity=".45"/><stop offset="1" stop-color="#e08e84" stop-opacity=".2"/></radialGradient>
+      <filter id="fSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5"/></filter>
+      <filter id="fEdge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="fShade" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter>
+    </defs>
+    <!-- left edge mass, kept below the heading -->
+    <g transform="translate(0 320)">
+    <path filter="url(#fEdge)" fill="url(#fHalo)" d="M0 10C170-10 320 140 320 340C320 540 190 650 0 690Z"/>
+    <path filter="url(#fSoft)" fill="url(#fCore)" d="M0 70C130 50 245 165 250 335C255 495 160 585 0 615Z"/>
+    </g>
+    <!-- top-right deep mass -->
+    <path filter="url(#fSoft)" fill="url(#fDeep)" d="M880 0C845 130 880 270 1010 340C1150 415 1310 330 1460 300C1535 286 1580 296 1600 304L1600 0Z"/>
+    <path filter="url(#fShade)" fill="#1a0302" opacity=".55" d="M1080 0C1060 90 1120 170 1240 180C1360 190 1480 120 1600 90L1600 0Z"/>
+    <!-- translucent wave over it -->
+    <path filter="url(#fEdge)" fill="url(#fGlass)" d="M740 250C680 380 750 530 900 570C1050 610 1190 525 1330 475C1455 430 1545 445 1600 455L1600 205C1480 182 1350 255 1200 285C1060 312 965 225 880 205C815 190 765 215 740 250Z"/>
+    <path filter="url(#fShade)" fill="#3a0905" opacity=".35" d="M820 330C800 420 860 500 960 510C1060 520 1140 470 1200 430C1120 470 1010 470 940 420C890 385 850 350 820 330Z"/>
+    <!-- bottom mass -->
+    <path filter="url(#fEdge)" fill="url(#fHalo)" d="M170 900C210 735 355 630 525 612C665 598 785 650 860 735C900 780 925 840 935 900Z"/>
+    <path filter="url(#fSoft)" fill="url(#fCore)" d="M300 900C330 770 440 690 590 680C730 671 850 750 880 860C885 878 887 890 887 900Z"/>
+  </svg>
+  <svg class="flow-m" id="flowM" aria-hidden="true">
+    <defs>
+      <linearGradient id="mDeep" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f0402"/><stop offset=".55" stop-color="#4e0d07"/><stop offset="1" stop-color="#8a1a10"/></linearGradient>
+      <radialGradient id="mCore" cx="40%" cy="65%" r="75%"><stop offset="0" stop-color="#26050a"/><stop offset=".5" stop-color="#5c1009"/><stop offset="1" stop-color="#A41F13"/></radialGradient>
+      <linearGradient id="mGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4473a" stop-opacity=".95"/><stop offset=".6" stop-color="#A41F13" stop-opacity=".75"/><stop offset="1" stop-color="#6e130b" stop-opacity=".6"/></linearGradient>
+      <radialGradient id="mHalo" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#A41F13" stop-opacity=".85"/><stop offset=".75" stop-color="#c4473a" stop-opacity=".45"/><stop offset="1" stop-color="#e08e84" stop-opacity=".2"/></radialGradient>
+      <filter id="mSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
+      <filter id="mEdge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <g id="flowMg"></g>
+  </svg>
+  <div class="wrap">
+    <div class="head"><h2>Current work</h2></div>
+    <div class="work-grid">
+      <article class="card">
+        <span class="status">MVP in development</span>
+        <h3>PocketScout</h3>
+        <p>An AI agent that triages protein structures and selects the optimal set of structures for a given target. Every decision is traceable to its supporting evidence, so scientists can verify the reasoning behind each choice.</p>
+        <ul class="points">
+          <li>Automated triage of candidate structures</li>
+          <li>Evidence-linked selection for a single target</li>
+          <li>Transparent, reviewable reasoning</li>
+        </ul>
+        <p class="meta">Python · LLM agents · structural bioinformatics</p>
+      </article>
+      <article class="card">
+        <span class="status">Collaborative project</span>
+        <h3>Single-cell labeling benchmark</h3>
+        <p>A comparative benchmark of methods that annotate cell types in single-cell RNA-seq data. Errors are weighted by biological distance: labelling a T cell as a "lymphocyte" is penalised far less than labelling it as a "neuron".</p>
+        <ul class="points">
+          <li>Side-by-side comparison of annotation methods</li>
+          <li>Hierarchy-aware error scoring</li>
+          <li>Reproducible pipeline</li>
+        </ul>
+        <p class="meta">Python · scanpy · Nextflow</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band projects" id="projects">
+  <div class="wrap proj">
+    <div>
+      <h2>chainvar</h2>
+      <p style="margin-top:20px">Most drugs act by binding to a protein. Peptide drugs such as semaglutide do not work equally well in every patient. One explanation is that the target itself differs between individuals: a missense variant in the receptor's binding site can weaken drug binding or alter signalling.</p>
+      <p>Identifying which population variants fall where a drug contacts its receptor normally requires four error-prone manual steps. <strong style="color:#fff;font-weight:600">chainvar automates all four.</strong> Each step is verifiable, and the tool flags uncertainty instead of silently returning incorrect positions.</p>
+      <a class="gh" href="https://github.com/arfilimonovtem-dev/ChainvarApp" target="_blank" rel="noopener">View on GitHub →</a>
+    </div>
+    <ol class="route">
+      <li><div><strong>Read the structure</strong><span>Residue numbers from the PDB structure <em>· PDB</em></span></div></li>
+      <li><div><strong>Align to the reference</strong><span>PDB sequence to the UniProt protein, accounting for tags, linkers and engineered mutations <em>· UniProt</em></span></div></li>
+      <li><div><strong>Retrieve population variants</strong><span>All recorded variants of the gene <em>· gnomAD</em></span></div></li>
+      <li><div><strong>Reconcile the positions</strong><span>Across sources that number residues differently</span></div></li>
+      <li class="end"><div><strong>Verified variant map</strong><span>Which variants sit where the drug contacts its receptor, with warnings wherever numbering is uncertain</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Open to collaboration</h2>
+    </div>
+    <ul class="links">
+      <li><a href="mailto:ar.filimonov.tem@gmail.com"><span>Email</span><span>ar.filimonov.tem@gmail.com</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="https://github.com/arfilimonovtem-dev" target="_blank" rel="noopener"><span>GitHub</span><span>github.com/arfilimonovtem-dev</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="https://www.linkedin.com/in/artem-filimonov-data" target="_blank" rel="noopener"><span>LinkedIn</span><span>linkedin.com/in/artem-filimonov-data</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Artem Filimonov</span><span>Bioinformatics · AI engineering</span></div></footer>
+
+<script>
+{
+  // Static beaded DNA silhouette: two backbones of beads joined by rods, one solid colour.
+  // A thin outline in the ground colour separates overlapping beads, like the reference model.
+  function helix(svg, o) {
+    const draw = () => {
+      const box = svg.getBoundingClientRect();
+      const W = Math.round(box.width), H = Math.round(box.height);
+      if (!W || !H) return;
+      const p = (W < o.bp && o.narrow) ? Object.assign({}, o, o.narrow) : o;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const R = Math.max(36, Math.min(W, H) * p.r);
+      const L = Math.hypot(W, H) * 1.2;
+      const pitch = R * 6.4, step = pitch / 12, groove = 2.3;
+      const items = [];
+      for (let x = -L / 2; x <= L / 2; x += step) {
+        const th = x / pitch * 2 * Math.PI + p.phase;
+        const a = {x: x, y: R * Math.sin(th), z: Math.cos(th)};
+        const b = {x: x + step * .25, y: R * Math.sin(th + groove), z: Math.cos(th + groove)};
+        items.push({k: 0, a: a, b: b, z: Math.min(a.z, b.z) - .01});
+        items.push({k: 1, c: a, z: a.z});
+        items.push({k: 1, c: b, z: b.z});
+      }
+      items.sort((m, n) => m.z - n.z);
+      const r0 = R * .2, sw = (R * .08).toFixed(1);
+      let s = `<g transform="translate(${(W * p.cx).toFixed(1)} ${(H * p.cy).toFixed(1)}) rotate(${p.ang})">`;
+      for (const it of items) {
+        if (it.k === 0) s += `<line x1="${it.a.x.toFixed(1)}" y1="${it.a.y.toFixed(1)}" x2="${it.b.x.toFixed(1)}" y2="${it.b.y.toFixed(1)}" stroke="${o.fill}" stroke-width="${sw}" stroke-linecap="round"/>`;
+        else s += `<circle class="bead" cx="${it.c.x.toFixed(1)}" cy="${it.c.y.toFixed(1)}" r="${(r0 * (.75 + .35 * (it.z + 1) / 2)).toFixed(1)}" fill="${o.fill}"/>`;
+      }
+      svg.innerHTML = s + '</g>';
+    };
+    const helixRO = new ResizeObserver(draw);
+    helixRO.observe(svg);
+    draw();
+  }
+
+  // title block: FAF5F1 helix in the right half, running diagonally; own band on narrow screens
+  helix(document.getElementById('helixCover'), {
+    fill: '#FAF5F1', ang: -58, cx: .8, cy: .5, r: .2, phase: .4, bp: 900,
+    narrow: {ang: -10, cx: .5, cy: .5, r: .26}
+  });
+  // work shapes for phones and tablets: placed around the real cards, always below the heading
+  const work = document.getElementById('work');
+  const flowM = document.getElementById('flowM'), flowG = document.getElementById('flowMg');
+  const head = work.querySelector('.head'), cards = work.querySelectorAll('.card');
+  const MQ = matchMedia('(max-width:1024px), (hover:none) and (pointer:coarse)');
+  const P = {
+    trGlass: 'M205 0C185 85 230 190 320 215C362 227 390 222 400 218L400 0Z',
+    trDeep: 'M268 0C250 55 268 120 322 148C358 166 388 162 400 158L400 0Z',
+    wave: 'M0 -100C85 -140 180 -45 262 -5C322 24 372 14 400 -6L400 120C338 140 258 120 178 80C108 45 48 50 0 70Z',
+    waveCore: 'M0 -60C70 -85 150 -15 220 18C150 10 80 10 0 35Z',
+    leftHalo: 'M0 -110C60 -120 110 -70 112 0C114 70 70 110 0 125Z',
+    botHalo: 'M0 0C18 -140 128 -210 248 -210C330 -210 390 -178 400 -158L400 0Z',
+    botCore: 'M70 0C90 -105 172 -165 262 -165C338 -165 394 -118 400 -82L400 0Z'
+  };
+  const path = (d, fill, filt, tf) => `<path transform="${tf}" filter="url(#${filt})" fill="url(#${fill})" d="${d}"/>`;
+  const placeFlow = () => {
+    if (!MQ.matches) return;
+    const box = work.getBoundingClientRect(), W = box.width, H = box.height;
+    if (!W || !H) return;
+    flowM.setAttribute('viewBox', `0 0 ${W.toFixed(0)} ${H.toFixed(0)}`);
+    const rel = el => { const r = el.getBoundingClientRect(); return {top: r.top - box.top, bottom: r.bottom - box.top}; };
+    const y0 = rel(head).bottom + 16;                       // nothing above this line: the heading stays on plain cream
+    const c1 = rel(cards[0]), c2 = rel(cards[1]);
+    const stacked = c2.top > c1.bottom - 1;
+    const sx = W / 400, sy = Math.min(W / 400, 1.35);       // keep shapes moderate on tablets
+    const T = (y) => `translate(0 ${y.toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`;
+    const waveY = stacked ? (c1.bottom + c2.top) / 2 : (c1.top + c1.bottom) / 2;
+    const leftY = stacked ? (c2.top + c2.bottom) / 2 : waveY + 120 * sy;
+    let s = '';
+    s += path(P.trGlass, 'mGlass', 'mEdge', T(y0)) + path(P.trDeep, 'mDeep', 'mSoft', T(y0));
+    s += path(P.wave, 'mGlass', 'mEdge', T(waveY)) + path(P.waveCore, 'mCore', 'mSoft', T(waveY));
+    s += path(P.leftHalo, 'mHalo', 'mEdge', T(leftY));
+    s += path(P.botHalo, 'mHalo', 'mEdge', T(H)) + path(P.botCore, 'mCore', 'mSoft', T(H));
+    flowG.innerHTML = s;
+  };
+  const flowRO = new ResizeObserver(placeFlow);
+  flowRO.observe(work);
+  MQ.addEventListener('change', placeFlow);
+  placeFlow();
+}
+</script>
+</body>
+</html>
